@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Dependencies from the hub's local Renovate run**: a refreshed `uv.lock` (wsgidav 4.4.0, pytest 9.2.0, ty 0.0.92, sphinx 9.2.0, setuptools 84.2.1).
-  wsgidav 4.4.0 no longer depends on bcrypt or passlib, so the `bcrypt>=5` override is gone. ruff stays
-  at the hub's `RUFF_VERSION` (0.17.0) until the hub moves it; the consumer-pins gate holds the two equal.
+  wsgidav 4.4.0 no longer depends on bcrypt or passlib, so the `bcrypt>=5` override is gone. ruff follows
+  the hub's `RUFF_VERSION` to 0.17.3 with the ANTfrastructure f39ec7ce pin; the consumer-pins gate holds the two equal.
 
 ### Fixed
 - **The docs match the tree again; no code changed.** `AGENTS.md` lists seven `scripts/linux/` wrappers
