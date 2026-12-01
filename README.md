@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://jonasheinle.de">
-    <img src="https://raw.githubusercontent.com/Kataglyphis/WebDavClient/develop/images/logo.svg" alt="WebDavClient logo: an ant carrying a file down from a cloud" width="200" />
+    <img src="https://raw.githubusercontent.com/Kataglyphis/WebDavClient/develop/images/logo.svg" alt="An ant carrying a file down from a cloud" width="200" />
   </a>
 
 # WebDavClient
@@ -63,11 +63,12 @@ Release wheels, logging, the demo script and the tests:
 
 | Topic | Read |
 | --- | --- |
-| Getting started: installation, usage, tests, static analysis | [docs/source/getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md) |
-| CI quality reports, Ruff/ty, PowerShell checks and refactor previews | [Shared quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
-| Update dependencies with Renovate | [docs/source/getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md#dependency-updates) |
-| The API | [docs/source/webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst), rendered on the [docs site](https://webdavclient.jonasheinle.de/) |
-| Rules for agents and contributors, including shared Bash/PowerShell reuse | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
+| Installation, usage, tests, static analysis | [getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md) |
+| Quality reports, Ruff, ty, PowerShell checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
+| Renovate updates | [getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md#dependency-updates) |
+| The API | [webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst) |
+| The docs site, with the API rendered | [webdavclient.jonasheinle.de](https://webdavclient.jonasheinle.de/) |
+| Rules for agents and contributors, shared-code reuse | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
