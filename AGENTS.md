@@ -229,8 +229,7 @@ them and tags nothing: `gh workflow run release.yml --ref develop -f dry-run=tru
 
 ## 6. Docs owned by this repo
 
-**Write docs like a developer: short and precise.** Say what a thing does,
-how to run it and what breaks; no filler, no marketing, no repetition.
+Docs here follow the hub's [writing rules](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/writing-docs.md).
 
 - Sphinx sources in `docs/`. `docs/source/README.md` and `docs/source/CHANGELOG.md` are
   gitignored copies of the root files: `docs/Makefile` and `make.bat` copy them before every
