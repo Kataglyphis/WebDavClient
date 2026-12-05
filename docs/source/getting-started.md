@@ -94,7 +94,7 @@ the compiled-module assertions still check imports from the installed wheel.
 The argument is the architecture; it runs on the pinned X.Y. It is the CI gate and exits
 non-zero on a finding, which the redirect hides
 ([ANTfrastructure `python-ci.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/python-ci.md#working-on-a-python-consumer-locally): the hook, the gate, binary-only wheels, the tools). The
-other CI scripts are in [`AGENTS.md` § 4](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md#4-build-run-test).
+other CI scripts are in [`AGENTS.md` § 5](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md#5-build-run-test).
 
 ## Shared scripts
 

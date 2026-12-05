@@ -87,7 +87,7 @@ the bash copy. `.antfrastructure-shared.manifest` declares all three, and the sh
 gate compares them with the hub's templates on every lint run: re-copy after an upstream change
 ([the hub's `shared/config/README.md`](third_party/ANTfrastructure/shared/config/README.md#the-template-trees-are-owners-too)).
 
-**The Windows x64 build is the hub's** (2026-10-19): `python-ci-windows.yml` runs
+**The Windows x64 build is the hub's**: `python-ci-windows.yml` runs
 `windows/scripts/python/Invoke-PythonCiBuild.ps1`, which takes this repo's values from
 `scripts/windows/python-ci.psd1`: the pinned X.Y and X.Yt (`pinned pinnedt`; X.Yt with only the
 `tests` extra), and packaging on the pinned X.Y
@@ -103,11 +103,17 @@ Two upstream facts repeated here only because they bite before you reach a doc:
   ANTfrastructure change a workflow depends on must be pushed **before** the
   consumer change.
 
+## 3. Critical invariant: submodule pins
+
+Builds are supported only at the recorded `third_party/ANTfrastructure` gitlink;
+`git submodule update --init --recursive` restores it. A pin move fixes its fallout in the same
+commit. No version couples this repo to the hub.
+
 For local work on the newest code, run
 `bash third_party/ANTfrastructure/linux/scripts/git-sync-branches.sh` (`--dry-run`
 first): [`adopting-in-a-new-project.md` § *Putting every checkout on its branch*](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#putting-every-checkout-on-its-branch).
 
-## 3. Pitfalls specific to this project
+## 4. Pitfalls specific to this project
 
 Everything here is false or meaningless in another repo — that is why it is
 written out rather than linked.
@@ -123,11 +129,8 @@ written out rather than linked.
   the sdist must keep including the helper so builds work without submodules.
 
 - **`ci_packaging.sh` installs `patchelf` before delegating, a duplicate step.** The binary
-  wheel needs it (`auditwheel repair` rewrites the wheel's RPATHs), but upstream's driver
-  has installed it itself since the file's first commit (hub `fc4df858`, 2026-06-12), two
-  months before this wrapper delegated to it, and OrchestrANT's wrapper carries no such
-  step. The wrapper's header keeps it local "because no second consumer needs it"; at the
-  current pin upstream installs it anyway.
+  wheel needs it (`auditwheel repair` rewrites the wheel's RPATHs). Upstream's driver installs
+  it too, and OrchestrANT's wrapper has no such step: the local step can go.
 - **`ci_packaging.sh` exports `WORKSPACE_ROOT` itself; do not remove it.** It runs the
   hub driver with `bash`, not through `antfrastructure_exec`, so that the free-threaded wheel
   suite can follow it, and so misses the export `antfrastructure_exec` makes. Without it
@@ -142,17 +145,14 @@ written out rather than linked.
   `tests/test_webdav_client.py` starts that server from a module-scoped fixture and asserts
   on the files under `tests/remote/data`, so edit those and the tests change. The paths are
   relative, so run `pytest` from the repo root. Every CI lane runs the whole configured
-  suite, `testpaths = tests`, since 2026-10-01.
+  suite, `testpaths = tests`: never narrow it to `tests/unit`, which left
+  `test_webdav_client.py` and `tests/integration/` on no lane.
   - Linux: the hub's `ci_tests.sh` passes pytest no path of its own.
   - Windows: the hub's driver runs a bare `pytest`, since `python-ci.psd1` sets no `TestPaths`.
-  - Until then every lane had run `tests/unit` only. That narrowing came with the arm64
-    and Windows lanes (2025-10-20), so `test_webdav_client.py` and `tests/integration/`
-    ran on no lane, and coverage came from the dummy tests alone.
 - **The X.Yt test leg tests the sources, not the Cython build.** The hub's `ci_tests.sh`
   syncs the project uncompiled, and the hub's packaging proof only *creates* each compiled
   module (`free-threaded-wheel.py prove`), never runs it. So `ci_packaging.sh` runs the hub
-  driver as a child, then the hub's `test-free-threaded-wheel.sh` (a local script until
-  2026-10-12): the locked `tests` extra and the `cpXYt` wheel from `dist/` go into a fresh
+  driver as a child, then the hub's `test-free-threaded-wheel.sh`: the locked `tests` extra and the `cpXYt` wheel from `dist/` go into a fresh
   X.Yt venv, and the whole suite runs from a copy of `tests/`, `pytest.ini` and the wheel
   rewriter's `setup.py`/`build_support` fixtures, with no package directory beside them.
   Keep those build fixtures: the wheel rewrite regression reads the real build class.
@@ -163,29 +163,27 @@ written out rather than linked.
   `[tool.antfrastructure.free-threaded-wheel-tests]`, which both Linux rows, the hub's
   Windows x64 build and the `windows-11-arm` stage (`wheel-tests-3.15t.cmd`) read.
 - **Module state is shared between threads, so it is locked.** The modules hold one piece
-  of mutable state, the set of loguru file sinks in `webdavclient.py`. Before 2026-10-11
-  every `WebDavClient()` added another sink on the same file, so each line was written
-  once per client and the file rotated once per client. Downloads write a private `.part`
+  of mutable state: the set of loguru file sinks in `webdavclient.py`. Without the lock each
+  `WebDavClient()` added a sink, so a line was written once per client. Downloads write a private `.part`
   file and rename it into place, so threads that share a destination never interleave.
   `freethreading_compatible=True` in `setup.py` rests on that audit. A new module-level
   cache, global or lazily built object needs a lock as well, and a test in `tests/` that
   drives it from threads.
 - **`packages.find` must keep its `include`.** Setuptools' default namespace discovery took
-  `third_party/`, `scripts/` and `images/` as top-level packages, 218 in all, and every
-  wheel shipped the hub's scripts into `site-packages/third_party/` until 2026-10-11.
+  `third_party/`, `scripts/` and `images/` as top-level packages, so the wheel shipped the
+  hub's scripts into `site-packages/third_party/`.
 - **There is no Flutter step here.** The pre-wrapper `ci_build_docs.sh` put
   `$WORKSPACE_ROOT/flutter/bin` on `PATH`, copied from a Flutter sibling. It was dropped
   rather than ported; if it reappears, it is copy-paste.
 
-## 4. Build, run, test
+## 5. Build, run, test
 
 Run the `ci_*.sh` wrappers in the family Linux image, as CI does, for example
 `bash third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh . -- env FREE_THREADED_SYNC_EXTRAS=tests bash scripts/linux/ci_tests.sh kataglyphis_webdavclient`.
 On a host without `patchelf`, `ci_packaging.sh` installs it with `sudo apt-get`.
 
 Every lane runs the pinned X.Y and X.Yt, 3.15 and 3.15t. X.Yt syncs only the tests extra
-(free-threaded-extras) and gates like X.Y. Two changes made that leg possible: atheris is gone
-(no cp314t wheel, nothing used it), and wsgidav 4.4 dropped bcrypt, whose 4.x had no cp314t wheel.
+(free-threaded-extras) and gates like X.Y; a dependency without a cp315t wheel breaks it.
 
 ```bash
 uv sync --all-extras --python 3.15   # the pinned CPython; 3.15t for the free-threaded build
@@ -211,25 +209,27 @@ pwsh -NoProfile -File .\third_party\ANTfrastructure\windows\scripts\python\Invok
 | `.github/workflows/windows-x64.yml` | Windows x64 · build + test |
 | `.github/workflows/windows-arm64.yml` | the hub's staged arm64 job: `:winarm64` cross-builds the cp315/cp315t `win_arm64` wheels and stages each leg on the image's interpreters, and `windows-11-arm` runs the suite on the installed wheels with `KATAGLYPHIS_EXPECT_COMPILED=1`, installing nothing; a dependency with no `win_arm64` wheel for a leg needs `platform_machine != 'ARM64'` |
 | `.github/workflows/lint-gates.yml` | the lint gates; `scripts/linux/run-lint-gates.sh` is the same lint lane for a local run |
+| `on-request.yml`, `retry-disk-refusal.yml` | `[ci <lane>]` starts a lane; a disk refusal re-runs |
+| `powershell-quality.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml` | quality lanes |
+| `security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml` | audit, pin suite, Renovate check |
 
 Every one of them is configuration for an ANTfrastructure reusable workflow; do not
 re-inline the steps. Names follow the fleet convention
-([`adopting-in-a-new-project.md` § *Workflow file names and display names*](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#workflow-file-names-and-display-names));
-the two Linux files split `ubuntu-26.04-amd64-arm64.yml` on 2026-09-25.
+([`adopting-in-a-new-project.md` § *Workflow file names and display names*](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#workflow-file-names-and-display-names)).
 
-**CI rounds and releases follow the family rule**, ANTfrastructure's
-[`branch-and-release-strategy.md`](third_party/ANTfrastructure/docs/branch-and-release-strategy.md)
-(here since 2026-10-16). A push or PR runs Linux x64 and the lint gates; Linux arm64,
+CI rounds and releases follow the family rule, ANTfrastructure's
+[`branch-and-release-strategy.md`](third_party/ANTfrastructure/docs/branch-and-release-strategy.md).
+A push or PR runs Linux x64 and the lint gates; Linux arm64,
 Windows x64 and Windows arm64 run on request (`[ci arm64]`, `[ci windows]`, `[ci all]`). A
 push to `main` releases the `VERSION.txt` version with a cp315 and a cp315t binary wheel from
 each lane (Linux x86_64 and aarch64, Windows amd64 and arm64), Linux x64's pure wheel and
 sdist, and the hub publisher's `SHA256SUMS`: `release.yml` calls the hub's `release-publish.yml`,
-which collects them with its `collect` options (since 2026-10-19). A dry run collects and lists
+which collects them with its `collect` options. A dry run collects and lists
 them and tags nothing: `gh workflow run release.yml --ref develop -f dry-run=true`.
 
-## 5. Docs owned by this repo
+## 6. Docs owned by this repo
 
-**Write docs like a developer: short and precise** (owner, 2026-10-19). Say what a thing does,
+**Write docs like a developer: short and precise.** Say what a thing does,
 how to run it and what breaks; no filler, no marketing, no repetition.
 
 - Sphinx sources in `docs/`. `docs/source/README.md` and `docs/source/CHANGELOG.md` are
