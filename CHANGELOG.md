@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **`AGENTS.md` takes the family template's six sections**: a section 3 for the hub pin, workflows all named in section 5, dated history moved out of the rules. `lint-gates.yml` and `run-lint-gates.sh` turn on the hub's `agents-drift` gate, whose docs build list `quality-report.toml` declares. A `BACKLOG.md` joins the family layout.
 - **Dependencies from the hub's local Renovate run**: a refreshed `uv.lock` (wsgidav 4.4.0, pytest 9.2.0, ty 0.0.92, sphinx 9.2.0, setuptools 84.2.1).
   wsgidav 4.4.0 no longer depends on bcrypt or passlib, so the `bcrypt>=5` override is gone. ruff follows
   the hub's `RUFF_VERSION` to 0.17.3 with the ANTfrastructure f39ec7ce pin; the consumer-pins gate holds the two equal.

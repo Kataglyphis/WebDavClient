@@ -16,3 +16,5 @@ jobs:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
     with:
       ratchets: true
+      # AGENTS.md keeps the family template's six sections and names every workflow.
+      agents-drift: true
