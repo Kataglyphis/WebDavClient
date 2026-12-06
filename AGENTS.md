@@ -178,6 +178,8 @@ written out rather than linked.
 
 ## 5. Build, run, test
 
+Prefer local runs: [how](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md#run-it-locally-first).
+
 Run the `ci_*.sh` wrappers in the family Linux image, as CI does, for example
 `bash third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh . -- env FREE_THREADED_SYNC_EXTRAS=tests bash scripts/linux/ci_tests.sh kataglyphis_webdavclient`.
 On a host without `patchelf`, `ci_packaging.sh` installs it with `sudo apt-get`.
