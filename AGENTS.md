@@ -9,7 +9,7 @@ needed by multiple consumers, create or extend one shared owner module and call 
 Keep unique product logic in this repository.
 
 Laid out per ANTfrastructure's
-[`shared/templates/AGENTS.md.template`](third_party/ANTfrastructure/shared/templates/README.md).
+[`third_party/ANTfrastructure/shared/templates/AGENTS.md.template`](third_party/ANTfrastructure/shared/templates/README.md).
 The rule that shapes it: *would this still be true in a different project?* If
 yes, ANTfrastructure owns it and § 2 links to it. If no, it is written out in § 3.
 
@@ -44,13 +44,13 @@ reorganisation.
 
 | Topic | Where |
 | --- | --- |
-| Wiring this repo to ANTfrastructure — resolver, actions, libraries | `docs/adopting-in-a-new-project.md` |
-| Linux container builds | `docs/linux-build-basics.md` |
-| Running Linux containers on a Windows host | `docs/rancher-desktop-linux-containers.md` |
-| The Windows image, its entrypoint and known traps | `docs/windows-builds.md` |
-| Bind mount vs tar-pipe, Dev Drive filter setup, container reuse | `docs/windows-container-build-performance.md` |
-| Python CI lanes and the uv traps | [`docs/python-ci.md`](third_party/ANTfrastructure/docs/python-ci.md) |
-| Dependency updates and Renovate exit codes | [`docs/dependency-updates.md`](third_party/ANTfrastructure/docs/dependency-updates.md) |
+| Wiring this repo to ANTfrastructure — resolver, actions, libraries | `third_party/ANTfrastructure/docs/adopting-in-a-new-project.md` |
+| Linux container builds | `third_party/ANTfrastructure/docs/linux-build-basics.md` |
+| Running Linux containers on a Windows host | `third_party/ANTfrastructure/docs/rancher-desktop-linux-containers.md` |
+| The Windows image, its entrypoint and known traps | `third_party/ANTfrastructure/docs/windows-builds.md` |
+| Bind mount vs tar-pipe, Dev Drive filter setup, container reuse | `third_party/ANTfrastructure/docs/windows-container-build-performance.md` |
+| Python CI lanes and the uv traps | [`third_party/ANTfrastructure/docs/python-ci.md`](third_party/ANTfrastructure/docs/python-ci.md) |
+| Dependency updates and Renovate exit codes | [`third_party/ANTfrastructure/docs/dependency-updates.md`](third_party/ANTfrastructure/docs/dependency-updates.md) |
 | The five shell-safety bug classes | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md) § *Shell safety conventions* |
 | Code comments: one line, only the why; API docs short; gated | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md#comments-one-line-only-the-why) § *Comments: one line, only the why* |
 | Searching the tree: `rg`, not `grep -r` | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md) § *Searching the tree: ripgrep (`rg`)* |
@@ -62,10 +62,10 @@ made in the wrapper is a fix the other Python consumers never get.
 
 | Wrapper | Upstream driver | Local addition |
 | --- | --- | --- |
-| `ci_tests.sh` | `python/ci_tests.sh` | none |
-| `ci_static_analysis.sh` | `python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
-| `ci_build_docs.sh` | `python/ci_build_docs.sh` | none |
-| `ci_packaging.sh` | `python/ci_packaging.sh` | installs `patchelf` — see § 3; then runs the hub's `python/test-free-threaded-wheel.sh` |
+| `ci_tests.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_tests.sh` | none |
+| `ci_static_analysis.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
+| `ci_build_docs.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_build_docs.sh` | none |
+| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | installs `patchelf` — see § 3; then runs the hub's `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/test-free-threaded-wheel.sh` |
 
 **`run-lint-gates.sh` runs the hub lint aggregator with `--ratchets`**, the same call
 `.github/workflows/lint-gates.yml` makes with `ratchets: true`. What each of its gates
@@ -85,10 +85,10 @@ discovery, updates and refusal behavior.
 the submodule. The exact `scripts/linux/lib/renovate-git-mode.sh` companion must sit beside
 the bash copy. `.antfrastructure-shared.manifest` declares all three, and the shared-config
 gate compares them with the hub's templates on every lint run: re-copy after an upstream change
-([the hub's `shared/config/README.md`](third_party/ANTfrastructure/shared/config/README.md#the-template-trees-are-owners-too)).
+([the hub's `third_party/ANTfrastructure/shared/config/README.md`](third_party/ANTfrastructure/shared/config/README.md#the-template-trees-are-owners-too)).
 
 **The Windows x64 build is the hub's**: `python-ci-windows.yml` runs
-`windows/scripts/python/Invoke-PythonCiBuild.ps1`, which takes this repo's values from
+`third_party/ANTfrastructure/windows/scripts/python/Invoke-PythonCiBuild.ps1`, which takes this repo's values from
 `scripts/windows/python-ci.psd1`: the pinned X.Y and X.Yt (`pinned pinnedt`; X.Yt with only the
 `tests` extra), and packaging on the pinned X.Y
 ([`python-ci.md` § *The Windows build driver*](third_party/ANTfrastructure/docs/python-ci.md#the-windows-build-driver)).
@@ -124,7 +124,7 @@ written out rather than linked.
   containment and failure propagation. `tests/unit/test_download_safety.py` covers traversal,
   Windows path syntax, existing symlink escapes and interrupted filtered transfers.
 - **Do not fork wheel rewriting in `setup.py`.** Change
-  `ANTfrastructure/shared/python/kataglyphis_wheel.py`, then refresh this repo's
+  `third_party/ANTfrastructure/shared/python/kataglyphis_wheel.py`, then refresh this repo's
   `build_support/kataglyphis_wheel.py` copy. The `python-wheel-rewrite` shared asset checks it;
   the sdist must keep including the helper so builds work without submodules.
 
@@ -233,7 +233,7 @@ them and tags nothing: `gh workflow run release.yml --ref develop -f dry-run=tru
 
 Docs here follow the hub's [writing rules](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/writing-docs.md).
 
-- Sphinx sources in `docs/`. `docs/source/README.md` and `docs/source/CHANGELOG.md` are
+- Sphinx sources in `docs/`. The `README.md` and `CHANGELOG.md` copies in `docs/source/` are
   gitignored copies of the root files: `docs/Makefile` and `make.bat` copy them before every
   build, as the hub's `ci_build_docs.sh` does, so edit only the root files. A docs page links
   them as siblings (`README.md#quick-start`); `doc-link-roots.allow` lets the hub's
