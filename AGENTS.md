@@ -50,6 +50,7 @@ reorganisation.
 | The Windows image, its entrypoint and known traps | [docs/windows-builds.md](third_party/ANTfrastructure/docs/windows-builds.md) |
 | Bind mount vs tar-pipe, Dev Drive filter setup, container reuse | [docs/windows-container-build-performance.md](third_party/ANTfrastructure/docs/windows-container-build-performance.md) |
 | Python CI lanes and the uv traps | [docs/python-ci.md](third_party/ANTfrastructure/docs/python-ci.md) |
+| Compiler cache: sccache with two levels, for every compiler | [docs/sccache-standard.md](third_party/ANTfrastructure/docs/sccache-standard.md) |
 | Dependency updates and Renovate exit codes | [docs/dependency-updates.md](third_party/ANTfrastructure/docs/dependency-updates.md) |
 | The five shell-safety bug classes | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md) § *Shell safety conventions* |
 | Code comments: one line, only the why; API docs short; gated | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md#comments-one-line-only-the-why) § *Comments: one line, only the why* |
@@ -65,7 +66,7 @@ made in the wrapper is a fix the other Python consumers never get.
 | `ci_tests.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_tests.sh` | none |
 | `ci_static_analysis.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
 | `ci_build_docs.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_build_docs.sh` | none |
-| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | installs `patchelf` — see § 3; then runs the hub's `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/test-free-threaded-wheel.sh` |
+| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | installs `patchelf` — see § 3; sets `PYTHON_BUILD_COMPILER_CACHE=on` and `CC`/`CXX` for sccache (§ 2); then runs the hub's `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/test-free-threaded-wheel.sh` |
 
 **`run-lint-gates.sh` runs the hub lint aggregator with `--ratchets`**, the same call
 `.github/workflows/lint-gates.yml` makes with `ratchets: true`. What each of its gates

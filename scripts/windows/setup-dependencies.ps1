@@ -24,9 +24,6 @@ winget install --accept-source-agreements --accept-package-agreements --id=LLVM.
 Write-Host "Installing Ninja via winget..."
 winget install --accept-source-agreements --accept-package-agreements --id=Ninja-build.Ninja -e
 
-Write-Host "Installing Ccache..."
-winget install --accept-source-agreements --accept-package-agreements --id=Ccache.Ccache -e
-
 if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
     Write-Host "Installing Scoop..."
     iwr -useb get.scoop.sh | iex

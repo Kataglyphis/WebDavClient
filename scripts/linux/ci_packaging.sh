@@ -13,6 +13,8 @@ fi
 
 driver="$(antfrastructure_path "linux/scripts/02-toolchain/python/ci_packaging.sh")"
 export WORKSPACE_ROOT="${WORKSPACE_ROOT:-$KATAGLYPHIS_REPO_ROOT}"
+# Every compile uses sccache (third_party/ANTfrastructure/docs/sccache-standard.md); the hub's gate needs CC and CXX set.
+export PYTHON_BUILD_COMPILER_CACHE=on CC="${CC:-clang}" CXX="${CXX:-clang}"
 bash "${driver}" "$@"
 
 # The tests on the installed cp3XYt wheel, named in pyproject.toml's [tool.antfrastructure.free-threaded-wheel-tests].
