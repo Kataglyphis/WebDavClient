@@ -3,7 +3,12 @@ WebDavClient documentation
 
 .. rst-class:: hero-section
 
-Download files and folders from a WebDAV host.
+WebDavClient is a Python library that lists a WebDAV folder and downloads it, with every file written
+atomically and every remote path checked. It ships compiled wheels for Linux and Windows, with and
+without the GIL.
+
+New here? :doc:`getting-started` installs it and shows the calls; the README page holds the
+shortest example.
 
 .. grid:: 2
    :gutter: 2
@@ -25,11 +30,13 @@ Download files and folders from a WebDAV host.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :hidden:
 
    README
    getting-started
    webdavclient
+   ci
+   development
    CHANGELOG
 
 Tests and coverage
