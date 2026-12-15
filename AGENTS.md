@@ -46,7 +46,7 @@ reorganisation.
 | --- | --- |
 | Wiring this repo to ANTfrastructure — resolver, actions, libraries | [docs/adopting-in-a-new-project.md](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md) |
 | Linux container builds | [docs/linux-build-basics.md](third_party/ANTfrastructure/docs/linux-build-basics.md) |
-| Running Linux containers on a Windows host | [docs/rancher-desktop-linux-containers.md](third_party/ANTfrastructure/docs/rancher-desktop-linux-containers.md) |
+| Running Linux containers on a Windows host | [docs/linux-containers-on-windows.md](third_party/ANTfrastructure/docs/linux-containers-on-windows.md) |
 | The Windows image, its entrypoint and known traps | [docs/windows-builds.md](third_party/ANTfrastructure/docs/windows-builds.md) |
 | Bind mount vs tar-pipe, Dev Drive filter setup, container reuse | [docs/windows-container-build-performance.md](third_party/ANTfrastructure/docs/windows-container-build-performance.md) |
 | Python CI lanes and the uv traps | [docs/python-ci.md](third_party/ANTfrastructure/docs/python-ci.md) |
