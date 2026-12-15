@@ -29,7 +29,7 @@ not fit my needs and/or were not actively maintained.
 ## Highlights
 
 - **Downloads a whole remote folder**, subfolders included, keeping its structure (`download_all_files_iterative`).
-- **Binary wheels** for Linux x64/arm64 and Windows x64/arm64, the pinned CPython with and without the GIL (cp314 and cp314t in v0.10.1).
+- **Binary wheels** for Linux x64/arm64 and Windows x64/arm64, the pinned CPython with and without the GIL.
 - **A pure-Python wheel** that installs anywhere, and a `SHA256SUMS` with every release.
 - **Every module compiled with Cython**, the sources stripped from the binary wheels.
 - **Safe across threads**: each download writes a private `.part` file and renames it into place.
@@ -68,7 +68,7 @@ Release wheels, logging, the demo script and the tests:
 | Renovate updates | [getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md#dependency-updates) |
 | The API | [webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst) |
 | The docs site, with the API rendered | [webdavclient.jonasheinle.de](https://webdavclient.jonasheinle.de/) |
-| Rules for agents and contributors, shared-code reuse | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
+| Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/BACKLOG.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/CHANGELOG.md) |
 

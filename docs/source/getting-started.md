@@ -7,10 +7,9 @@ contribute to any of the family's repositories is ANTfrastructure's
 
 ## Installation
 
-**From a release** (since v0.10.0): every [release](https://github.com/Kataglyphis/WebDavClient/releases/latest)
-carries wheels for Linux x64/arm64 and Windows x64/arm64 (the pinned CPython, with and without the
-GIL: cp314 and cp314t in v0.10.1; Windows arm64 since v0.10.1), a
-pure-Python wheel that installs anywhere, the sdist and a `SHA256SUMS`. Download the wheel for your
+**From a release:** every [release](https://github.com/Kataglyphis/WebDavClient/releases/latest)
+carries wheels for Linux x64/arm64 and Windows x64/arm64, for the pinned CPython with and without the
+GIL. It also carries a pure-Python wheel that installs anywhere, the sdist and a `SHA256SUMS`. Download the wheel for your
 platform and `SHA256SUMS`, then:
 
 ```sh
@@ -101,13 +100,7 @@ The argument is the architecture; it runs on the pinned X.Y. It is the CI gate a
 non-zero on a finding, which the redirect hides
 ([ANTfrastructure `python-ci.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/python-ci.md#working-on-a-python-consumer-locally): the hook, the gate, binary-only wheels, the tools). The
 other CI scripts are in [`AGENTS.md` § 5](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md#5-build-run-test).
-
-## Shared scripts
-
-Before adding Bash or PowerShell behavior, search this repository and its direct submodules,
-including ANTfrastructure. Reuse or extend the existing owner with WebDavClient-specific values;
-[AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md)
-holds the contributor rule.
+What each workflow runs: [ci.md](ci.md).
 
 ## Dependency updates
 

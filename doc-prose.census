@@ -1,15 +1,15 @@
 # <page> | <metric> | <value>: a value may only fall. verify_doc_prose.py --write lowers the rows.
-AGENTS.md | avg-sentence | 18.6
-AGENTS.md | long-share | 9.0
+AGENTS.md | avg-sentence | 13.0
+AGENTS.md | long-share | 2.6
 AGENTS.md | ids-per-k | 0.0
-AGENTS.md | bold-per-k | 8.4
-AGENTS.md | words | 2229
-README.md | avg-sentence | 13.1
+AGENTS.md | bold-per-k | 0.0
+AGENTS.md | words | 897
+README.md | avg-sentence | 12.7
 README.md | long-share | 0.0
 README.md | ids-per-k | 0.0
 README.md | bold-per-k | 7.0
-docs/source/getting-started.md | avg-sentence | 15.6
-docs/source/getting-started.md | long-share | 2.4
+docs/source/getting-started.md | avg-sentence | 14.8
+docs/source/getting-started.md | long-share | 0.0
 docs/source/getting-started.md | ids-per-k | 0.0
 docs/source/getting-started.md | bold-per-k | 2.0
 tests/remote/data/Readme.md | avg-sentence | 8.4
