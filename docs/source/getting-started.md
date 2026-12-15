@@ -35,7 +35,7 @@ runtime set plus the `tests` and `docs` extras) and locked in `uv.lock`.
 
 ## Usage
 
-The usage example is the README's [Quick start](README.md#quick-start).
+The usage example is the README's [Quick start](../../README.md#quick-start).
 `download_all_files_iterative` downloads everything below the remote path into the local one,
 keeping the folder structure, and returns the number of downloaded files. Pass
 `extension=".md"` to download only that suffix, case-insensitively. `download_files` accepts

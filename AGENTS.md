@@ -90,8 +90,8 @@ Workflows, each described in [`ci.md`](docs/source/ci.md): `linux-x64.yml`, `lin
 
 ## 6. Docs owned by this repo
 
-Update the docs in the same PR as user-facing behaviour. A new page goes into the toctree of
-`docs/source/index.rst`.
+Update the docs in the same PR as user-facing behaviour. A new page gets a row in
+the README's table. The site's sidebar follows it.
 
 | Page | Topic |
 | --- | --- |

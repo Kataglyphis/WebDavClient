@@ -32,8 +32,8 @@ if errorlevel 1 (
 	exit /b 1
 )
 
-REM The root README.md and CHANGELOG.md are the one source, as docs/Makefile copies them.
-copy /Y ..\README.md %SOURCEDIR%\ >NUL && copy /Y ..\CHANGELOG.md %SOURCEDIR%\ >NUL
+REM The start page, the sidebar and the project pages, from the root README.md, as docs/Makefile writes them.
+python ..\third_party\ANTfrastructure\linux\scripts\stage_markdown_site.py --beside --root .. %SOURCEDIR%
 if errorlevel 1 (
 	popd
 	exit /b 1

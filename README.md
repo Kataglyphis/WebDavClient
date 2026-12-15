@@ -3,7 +3,7 @@
     <img src="https://raw.githubusercontent.com/Kataglyphis/WebDavClient/develop/images/logo.svg" alt="An ant carrying a file down from a cloud" width="200" />
   </a>
 
-# WebDavClient
+  <h1>WebDavClient</h1>
 
   <h4>Download files and folders from WebDAV storage.</h4>
 </div>
@@ -66,7 +66,9 @@ Release wheels, logging, the demo script and the tests:
 | Installation, usage, tests, static analysis | [getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md) |
 | Quality reports, Ruff, ty, PowerShell checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Renovate updates | [getting-started.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/getting-started.md#dependency-updates) |
-| The API | [webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst) |
+| Every class and function | [webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst) |
+| What each workflow runs, how a release is made | [ci.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/ci.md) |
+| What is true only here, and why; the docs build | [development.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/development.md) |
 | The docs site, with the API rendered | [webdavclient.jonasheinle.de](https://webdavclient.jonasheinle.de/) |
 | Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/BACKLOG.md) |
