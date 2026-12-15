@@ -58,7 +58,13 @@ uv run python demo/download_markdown_files.py <hostname> <username> <password> <
 
 ## Tests
 
-Run pytest in the root directory (`uv run pytest` after the sync above).
+Local runs go through the CI image with both
+[sccache levels](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/sccache-standard.md):
+
+```bash
+bash scripts/linux/run-in-container.sh env FREE_THREADED_SYNC_EXTRAS=tests bash scripts/linux/ci_tests.sh kataglyphis_webdavclient
+```
+
 The WebDAV tests start a local mock server over `tests/remote/`, so no remote
 host is needed. Every CI lane runs the whole suite on the pinned CPython (ANTfrastructure's
 `PYTHON_VERSION`), once with the GIL and once free-threaded, and packages that X.Y's wheels:
@@ -87,7 +93,7 @@ the compiled-module assertions still check imports from the installed wheel.
 ## Static analysis
 
 ```bash
-./scripts/linux/ci_static_analysis.sh x64 > "ci_analysis_$(date +%Y%m%d_%H%M%S).log" 2>&1
+bash scripts/linux/run-in-container.sh bash scripts/linux/ci_static_analysis.sh x64 > "ci_analysis_$(date +%Y%m%d_%H%M%S).log" 2>&1
 ```
 
 The argument is the architecture; it runs on the pinned X.Y. It is the CI gate and exits

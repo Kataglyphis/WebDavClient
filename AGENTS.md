@@ -66,7 +66,7 @@ Each rule's detail: [`development.md`](docs/source/development.md), unless anoth
 
 ## 5. Build, run, test
 
-"CI image" means `bash third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh . -- <command>`. Every lane
+"CI image" means `bash scripts/linux/run-in-container.sh <command>` ([sccache](third_party/ANTfrastructure/docs/sccache-standard.md)). Every lane
 runs the pinned X.Y and X.Yt, 3.15 and 3.15t.
 
 | Task | Command | Runs in |
