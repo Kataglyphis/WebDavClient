@@ -29,7 +29,7 @@ reuse the hub first, one-line why-comments, `rg`, PRs against `develop`, Renovat
 | --- | --- |
 | Wiring this repo to the hub | [adopting-in-a-new-project](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md) |
 | Python CI lanes, the uv traps, the Windows build driver | [python-ci](third_party/ANTfrastructure/docs/python-ci.md) |
-| Container builds | [Linux](third_party/ANTfrastructure/docs/linux-build-basics.md), [Linux on Windows](third_party/ANTfrastructure/docs/rancher-desktop-linux-containers.md), [Windows](third_party/ANTfrastructure/docs/windows-builds.md), [container performance](third_party/ANTfrastructure/docs/windows-container-build-performance.md) |
+| Container builds | [Linux](third_party/ANTfrastructure/docs/linux-build-basics.md), [Linux on Windows](third_party/ANTfrastructure/docs/linux-containers-on-windows.md), [Windows](third_party/ANTfrastructure/docs/windows-builds.md), [container performance](third_party/ANTfrastructure/docs/windows-container-build-performance.md) |
 | The lint gates and their freeze files | [code-quality-tooling](third_party/ANTfrastructure/docs/code-quality-tooling.md) |
 | Branches, CI rounds, releases | [branch-and-release-strategy](third_party/ANTfrastructure/docs/branch-and-release-strategy.md) |
 | Dependency updates and Renovate exit codes | [dependency-updates](third_party/ANTfrastructure/docs/dependency-updates.md) |
