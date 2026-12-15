@@ -27,7 +27,7 @@ this does not set the lane apart.
 | `build_support/kataglyphis_wheel.py` | The hub-owned, manifest-checked wheel rewriter; `MANIFEST.in` ships it in the sdist |
 | `tests/` | `test_webdav_client.py` and the `mock_webdav_server.py` it starts, plus `unit/`, `integration/`, `fuzzy/` and `remote/` (the mock server's document root) |
 | `bench/`, `demo/` | Benchmarks and a runnable example |
-| `scripts/linux/` | Seven thin wrappers over ANTfrastructure drivers: the four Python CI lanes, plus `setup-dependencies.sh`, `run-lint-gates.sh` and `renovate-local.sh` |
+| `scripts/linux/` | Thin wrappers over ANTfrastructure drivers: the four Python CI lanes, `run-in-container.sh`, `setup-dependencies.sh`, `run-lint-gates.sh` and `renovate-local.sh` |
 | `scripts/windows/` | `python-ci.psd1` (the hub's Windows build driver reads it, § 2), the `Resolve-BuildModule.ps1` bootstrap, and `setup-dependencies.ps1`, a winget/scoop host-toolchain installer no lane calls |
 | `third_party/ANTfrastructure` | The submodule owning every reusable script, module and doc |
 
@@ -50,6 +50,7 @@ reorganisation.
 | The Windows image, its entrypoint and known traps | [docs/windows-builds.md](third_party/ANTfrastructure/docs/windows-builds.md) |
 | Bind mount vs tar-pipe, Dev Drive filter setup, container reuse | [docs/windows-container-build-performance.md](third_party/ANTfrastructure/docs/windows-container-build-performance.md) |
 | Python CI lanes and the uv traps | [docs/python-ci.md](third_party/ANTfrastructure/docs/python-ci.md) |
+| Compiler cache: sccache with two levels, for every compiler | [docs/sccache-standard.md](third_party/ANTfrastructure/docs/sccache-standard.md) |
 | Dependency updates and Renovate exit codes | [docs/dependency-updates.md](third_party/ANTfrastructure/docs/dependency-updates.md) |
 | The five shell-safety bug classes | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md) § *Shell safety conventions* |
 | Code comments: one line, only the why; API docs short; gated | [`third_party/ANTfrastructure/AGENTS.md`](third_party/ANTfrastructure/AGENTS.md#comments-one-line-only-the-why) § *Comments: one line, only the why* |
@@ -65,7 +66,7 @@ made in the wrapper is a fix the other Python consumers never get.
 | `ci_tests.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_tests.sh` | none |
 | `ci_static_analysis.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
 | `ci_build_docs.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_build_docs.sh` | none |
-| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | installs `patchelf` — see § 3; then runs the hub's `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/test-free-threaded-wheel.sh` |
+| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | sets `PYTHON_BUILD_COMPILER_CACHE=on` and `CC`/`CXX`; then runs the hub's `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/test-free-threaded-wheel.sh` |
 
 **`run-lint-gates.sh` runs the hub lint aggregator with `--ratchets`**, the same call
 `.github/workflows/lint-gates.yml` makes with `ratchets: true`. What each of its gates
@@ -128,9 +129,9 @@ written out rather than linked.
   `build_support/kataglyphis_wheel.py` copy. The `python-wheel-rewrite` shared asset checks it;
   the sdist must keep including the helper so builds work without submodules.
 
-- **`ci_packaging.sh` installs `patchelf` before delegating, a duplicate step.** The binary
-  wheel needs it (`auditwheel repair` rewrites the wheel's RPATHs). Upstream's driver installs
-  it too, and OrchestrANT's wrapper has no such step: the local step can go.
+- **`ci_packaging.sh` needs `patchelf`, and the CI image has it.** The binary wheel needs it:
+  `auditwheel repair` rewrites the wheel's RPATHs. The wrapper refuses a host run, so no host
+  installs it.
 - **`ci_packaging.sh` exports `WORKSPACE_ROOT` itself; do not remove it.** It runs the
   hub driver with `bash`, not through `antfrastructure_exec`, so that the free-threaded wheel
   suite can follow it, and so misses the export `antfrastructure_exec` makes. Without it
@@ -178,18 +179,14 @@ written out rather than linked.
 
 ## 5. Build, run, test
 
-Prefer local runs: [how](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md#run-it-locally-first).
-
-Run the `ci_*.sh` wrappers in the family Linux image, as CI does, for example
-`bash third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh . -- env FREE_THREADED_SYNC_EXTRAS=tests bash scripts/linux/ci_tests.sh kataglyphis_webdavclient`.
-On a host without `patchelf`, `ci_packaging.sh` installs it with `sudo apt-get`.
+Local runs go through the CI image: [how](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md#run-it-locally-first).
+The `ci_*.sh` wrappers and `run-lint-gates.sh` refuse a host run. Run each through
+`bash scripts/linux/run-in-container.sh <command>`. It adds both [sccache levels](third_party/ANTfrastructure/docs/sccache-standard.md).
 
 Every lane runs the pinned X.Y and X.Yt, 3.15 and 3.15t. X.Yt syncs only the tests extra
 (free-threaded-extras) and gates like X.Y; a dependency without a cp315t wheel breaks it.
 
 ```bash
-uv sync --all-extras --python 3.15   # the pinned CPython; 3.15t for the free-threaded build
-
 FREE_THREADED_SYNC_EXTRAS=tests bash scripts/linux/ci_tests.sh kataglyphis_webdavclient  # X.Y and X.Yt: whole suite + coverage
 bash scripts/linux/ci_static_analysis.sh x64       # codespell, bandit, vulture, ruff, ty (X.Y)
 bash scripts/linux/ci_build_docs.sh                # Sphinx, with X.Y's coverage

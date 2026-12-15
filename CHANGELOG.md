@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Local runs go through the CI image with both sccache levels.** `scripts/linux/run-in-container.sh` wraps the
+  hub's `run-in-ci-image.sh` with the `webdavclient-uv-cache` and `webdavclient-sccache` volumes; the runner adds the
+  S3 level, `RUSTC_WRAPPER` and `KATAGLYPHIS_IN_CONTAINER=1`. The `ci_*.sh` wrappers and `run-lint-gates.sh` refuse a
+  host run. `ci_packaging.sh` drops its host `sudo apt-get install patchelf` (the image has it) and sets
+  `PYTHON_BUILD_COMPILER_CACHE=on` with `CC`/`CXX=clang`. `setup-dependencies.ps1` no longer installs Ccache.
+  ANTfrastructure moves from d691f6bdf to 0aa933283, whose container action sets the marker in CI and whose git hooks
+  run the lint gates through the wrapper.
 - **`AGENTS.md` takes the family template's six sections**: a section 3 for the hub pin, workflows all named in section 5, dated history moved out of the rules. `lint-gates.yml` and `run-lint-gates.sh` turn on the hub's `agents-drift` gate, whose docs build list `quality-report.toml` declares. A `BACKLOG.md` joins the family layout.
 - **Dependencies from the hub's local Renovate run**: a refreshed `uv.lock` (wsgidav 4.4.0, pytest 9.2.0, ty 0.0.92, sphinx 9.2.0, setuptools 84.2.1).
   wsgidav 4.4.0 no longer depends on bcrypt or passlib, so the `bcrypt>=5` override is gone. ruff follows
