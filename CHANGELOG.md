@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-16
+
 ### Changed
 - **CI follows the family's three tiers.** A PR or a develop push runs the gates and Linux x64's pinned X.Y job;
   the new `nightly.yml` runs Linux x64's full job (X.Y and X.Yt) when develop moved; `release.yml`
