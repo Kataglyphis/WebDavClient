@@ -39,7 +39,7 @@ jobs:
 
   # A called run carries its caller's event, so release.yml's push to main must reach this job too.
   linux-full:
-    if: (github.event_name != 'pull_request' && github.event_name != 'push') || github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
     uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@develop
     with:
       arches: x64
