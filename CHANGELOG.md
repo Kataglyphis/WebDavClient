@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.11.0] - 2026-12-16
 
+### Fixed
+
+- The Windows x64 lane passes again: ANTfrastructure moves to the commit whose sdist compiler check accepts empty lines in uv's output.
+
 ### Changed
 - The README shows the newest release in its Release row, by the
   [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md).
