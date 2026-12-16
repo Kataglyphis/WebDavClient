@@ -10,8 +10,8 @@ CI rounds and releases follow the family rule in ANTfrastructure's
 [`branch-and-release-strategy.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
 The family's [three CI tiers](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md#nightly)
 apply. Tier 1, a PR into `main` or `develop` and a push to `develop`, runs the gates and Linux x64's fast job: the
-pinned X.Y only. Tier 2, `nightly.yml`, runs when `develop` moved: Linux x64's full job (X.Y and X.Yt) and Windows
-x64, then the `Nightly verdict`. Tier 3, a push to `main`, runs every lane through `release.yml`. Linux arm64,
+pinned X.Y only. Tier 2, `nightly.yml`, runs when `develop` moved: Linux x64's full job (X.Y and X.Yt), then the
+`Nightly verdict`. Tier 3, a push to `main`, runs every lane through `release.yml`. Linux arm64,
 Windows x64 and Windows arm64 also run on request: `[ci arm64]`, `[ci windows]` or `[ci all]` in a commit message.
 A push to any other branch runs nothing; its PR does.
 
@@ -29,7 +29,7 @@ X.Y, so a dependency without a cp315t wheel breaks it.
 | Workflow | What it runs |
 | --- | --- |
 | `linux-x64.yml`, `linux-arm64.yml` | The two rows of one hub reusable lane, `arches` picking the row; keep their Python versions equal. `linux-x64.yml`'s `linux` job is tier 1's X.Y-only run, its `linux-full` job the full one |
-| `nightly.yml` | Tier 2: the full Linux x64 job and Windows x64 when `develop` moved, then the `Nightly verdict` |
+| `nightly.yml` | Tier 2: the full Linux x64 job when `develop` moved, then the `Nightly verdict` |
 | `codeql.yml` | CodeQL (`actions`, `python`) weekly and on a push to `main`, through the hub's reusable workflow |
 | `windows-x64.yml` | The hub's Windows build driver: build and test |
 | `windows-arm64.yml` | The hub's staged arm64 job, below |

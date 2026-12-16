@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **CI follows the family's three tiers.** A PR or a develop push runs the gates and Linux x64's pinned X.Y job;
-  the new `nightly.yml` runs Linux x64's full job (X.Y and X.Yt) and Windows x64 when develop moved; `release.yml`
+  the new `nightly.yml` runs Linux x64's full job (X.Y and X.Yt) when develop moved; `release.yml`
   still runs every lane on main. `code-quality-report.yml` no longer runs on a feature-branch push, every push or PR
   workflow gets a concurrency group that never cancels develop, and `codeql.yml` runs CodeQL weekly and on main
   through the hub's reusable workflow.
