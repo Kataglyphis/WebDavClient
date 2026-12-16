@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The README shows the newest release in its Release row, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md).
 - **The docs site has the family's one structure.** The hub writes the start page and the sidebar from the README's
   documentation table, so `docs/source/index.rst` is gone. The links to the published test and coverage reports moved to `docs/source/development.md`.
 - **Local runs go through the CI image with both sccache levels.** `scripts/linux/run-in-container.sh` wraps the
