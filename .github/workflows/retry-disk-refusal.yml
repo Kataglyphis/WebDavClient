@@ -6,6 +6,7 @@ on:
     workflows:
       - 'Linux x64 · build \+ test'
       - 'Linux arm64 · build \+ test'
+      - 'Nightly · develop when it moved'
     types: [completed]
 
 permissions:
