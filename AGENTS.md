@@ -81,12 +81,13 @@ runs the pinned X.Y and X.Yt, 3.15 and 3.15t.
 | Windows build | `pwsh -NoProfile -File .\third_party\ANTfrastructure\windows\scripts\python\Invoke-PythonCiBuild.ps1` | `:winamd64` image |
 
 - Bump the version in `VERSION.txt`. Before a merge into `main`, turn `## [Unreleased]` into its `## [<version>]` section: the release refuses a version without one.
-- A push runs Linux x64 and the lint gates; `[ci arm64]`, `[ci windows]` or `[ci all]` add lanes. `main` releases.
+- A PR or a develop push runs the gates and Linux x64's X.Y job. `nightly.yml` runs the full lanes when develop
+  moved. `[ci arm64]`, `[ci windows]` or `[ci all]` add lanes. `main` releases.
 
 Workflows, each described in [`ci.md`](docs/source/ci.md): `linux-x64.yml`, `linux-arm64.yml`,
 `windows-x64.yml`, `windows-arm64.yml`, `lint-gates.yml`, `on-request.yml`, `retry-disk-refusal.yml`,
 `powershell-quality.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`,
-`security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml`, `release.yml`.
+`security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml`, `release.yml`, `nightly.yml`, `codeql.yml`.
 
 ## 6. Docs owned by this repo
 

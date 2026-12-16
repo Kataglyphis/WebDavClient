@@ -8,8 +8,12 @@ needs first are in
 
 CI rounds and releases follow the family rule in ANTfrastructure's
 [`branch-and-release-strategy.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
-A push or PR runs Linux x64 and the lint gates. Linux arm64, Windows x64 and Windows arm64 run on request:
-`[ci arm64]`, `[ci windows]` or `[ci all]` in a commit message.
+The family's [three CI tiers](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md#nightly)
+apply. Tier 1, a PR into `main` or `develop` and a push to `develop`, runs the gates and Linux x64's fast job: the
+pinned X.Y only. Tier 2, `nightly.yml`, runs when `develop` moved: Linux x64's full job (X.Y and X.Yt), then the
+`Nightly verdict`. Tier 3, a push to `main`, runs every lane through `release.yml`. Linux arm64,
+Windows x64 and Windows arm64 also run on request: `[ci arm64]`, `[ci windows]` or `[ci all]` in a commit message.
+A push to any other branch runs nothing; its PR does.
 
 A push to `main` releases the `VERSION.txt` version. The release carries a cp315 and a cp315t binary wheel
 from each lane (Linux x86_64 and aarch64, Windows amd64 and arm64), Linux x64's pure wheel and sdist, and the
@@ -19,12 +23,14 @@ hub publisher's `SHA256SUMS`. `release.yml` calls the hub's `release-publish.yml
 
 ## The lanes
 
-Every lane runs the pinned X.Y and X.Yt, 3.15 and 3.15t. X.Yt syncs only the `tests` extra and gates like
+Every lane but tier 1's Linux x64 job runs the pinned X.Y and X.Yt, 3.15 and 3.15t. X.Yt syncs only the `tests` extra and gates like
 X.Y, so a dependency without a cp315t wheel breaks it.
 
 | Workflow | What it runs |
 | --- | --- |
-| `linux-x64.yml`, `linux-arm64.yml` | The two rows of one hub reusable lane, `arches` picking the row; keep their Python versions equal |
+| `linux-x64.yml`, `linux-arm64.yml` | The two rows of one hub reusable lane, `arches` picking the row; keep their Python versions equal. `linux-x64.yml`'s `linux` job is tier 1's X.Y-only run, its `linux-full` job the full one |
+| `nightly.yml` | Tier 2: the full Linux x64 job when `develop` moved, then the `Nightly verdict` |
+| `codeql.yml` | CodeQL (`actions`, `python`) weekly and on a push to `main`, through the hub's reusable workflow |
 | `windows-x64.yml` | The hub's Windows build driver: build and test |
 | `windows-arm64.yml` | The hub's staged arm64 job, below |
 | `lint-gates.yml` | The lint gates; `scripts/linux/run-lint-gates.sh` is the same lane for a local run |

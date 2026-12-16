@@ -1,10 +1,11 @@
 name: Linux x64 · build + test
 
-# The one build lane every push to develop runs; release.yml calls it on main (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
+# Tier 1 runs the fast job on a PR and a develop push; nightly.yml and release.yml run the full one (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
 
 # Configuration for the hub's reusable lane only: do not re-inline its steps, runner or image here.
 
 on:
+  # main is not here: release.yml runs this lane on a push to main.
   push:
     branches: ["develop"]
   pull_request:
@@ -22,7 +23,23 @@ concurrency:
   cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
 
 jobs:
+  # The pinned GIL leg only: it catches nearly every break, and the X.Yt twin doubles the test time.
   linux:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@develop
+    with:
+      arches: x64
+      package-name: kataglyphis_webdavclient
+      test-python-versions: pinned
+    secrets:
+      GHCR_PAT: ${{ secrets.GHCR_PAT }}
+      FTP_SERVER: ${{ secrets.SERVER }}
+      FTP_USERNAME: ${{ secrets.USERNAME }}
+      FTP_PASSWORD: ${{ secrets.PASSWORD }}
+
+  # A called run carries its caller's event, so release.yml's push to main must reach this job too.
+  linux-full:
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
     uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@develop
     with:
       arches: x64
