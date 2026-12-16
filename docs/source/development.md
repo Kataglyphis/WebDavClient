@@ -60,9 +60,14 @@ templates on every lint run. Copy them again after a hub change
 
 ## The docs build
 
-`docs/Makefile` and `make.bat` copy the root `README.md` and `CHANGELOG.md` into `docs/source/` before every
-build, as the hub's `ci_build_docs.sh` does, so edit only the root files. A page links them as siblings
-(`README.md#quick-start`); `doc-link-roots.allow` lets the hub's link gate resolve those from the repo root.
+The hub writes the start page, the sidebar and the project pages from the root files before every build
+([the structure of a docs site](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md#a-site-with-its-own-sphinx-sources)).
+A new page needs a row in the README's table.
+
+The Linux x64 lane publishes its reports with the docs:
+[coverage](https://webdavclient.jonasheinle.de/_static/coverage/index.html),
+[tests](https://webdavclient.jonasheinle.de/_static/test_results/pytest-report.html) and
+[free-threaded tests](https://webdavclient.jonasheinle.de/_static/test_results/pytest-report-free-threaded.html).
 
 `conf.py` calls the family theme's `setup_theme()`. `docs/Makefile` and `make.bat` install the theme from the
 hub's DocumANTation before every build. It is no uv path source, or a checkout without that submodule would

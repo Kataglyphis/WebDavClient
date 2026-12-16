@@ -11,9 +11,6 @@ __pycache__/
 *.so
 
 docs/test_results
-# docs/Makefile copies the repo-root files over these before every build.
-/docs/source/README.md
-/docs/source/CHANGELOG.md
 
 kataglyphis_webdavclient/**/*.c
 
@@ -148,3 +145,10 @@ cython_debug/
 !scripts/linux/lib/**
 
 /logs/
+
+# Written by the docs build from the README.
+/docs/source/index.md
+/docs/source/AGENTS.md
+/docs/source/BACKLOG.md
+/docs/source/CHANGELOG.md
+/docs/source/_static/start/

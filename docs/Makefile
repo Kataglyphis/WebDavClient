@@ -16,9 +16,9 @@ help:
 theme:
 	uv pip install --quiet --no-deps -e "$(THEME)"
 
-# The root README.md and CHANGELOG.md are the one source; the pages are untracked copies.
+# The start page, the sidebar and the project pages, from the root README.md.
 sources:
-	cp ../README.md ../CHANGELOG.md "$(SOURCEDIR)/"
+	python3 ../third_party/ANTfrastructure/linux/scripts/stage_markdown_site.py --beside --root .. "$(SOURCEDIR)"
 
 .PHONY: help theme sources Makefile
 
