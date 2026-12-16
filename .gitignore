@@ -146,7 +146,7 @@ cython_debug/
 
 /logs/
 
-# Written by the docs build from the README (the hub's docs/docs-site-structure.md).
+# Written by the docs build from the README.
 /docs/source/index.md
 /docs/source/AGENTS.md
 /docs/source/BACKLOG.md
