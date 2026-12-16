@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   still runs every lane on main. `code-quality-report.yml` no longer runs on a feature-branch push, every push or PR
   workflow gets a concurrency group that never cancels develop, and `codeql.yml` runs CodeQL weekly and on main
   through the hub's reusable workflow.
+- `on-request.yml` has a group per run that never cancels, so each lane's own group still decides which request wins.
 - The README shows the newest release in its Release row, by the
   [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md).
 - **The docs site has the family's one structure.** The hub writes the start page and the sidebar from the README's
