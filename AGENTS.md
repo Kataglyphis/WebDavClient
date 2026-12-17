@@ -77,6 +77,7 @@ runs the pinned X.Y and X.Yt, 3.15 and 3.15t.
 | Docs | `bash scripts/linux/ci_build_docs.sh` | CI image |
 | Wheels, sdist and the cpXYt wheel suite | `bash scripts/linux/ci_packaging.sh` | CI image |
 | Lint gates | `bash scripts/linux/run-lint-gates.sh` | CI image |
+| Install the git hooks, once per clone ([why absolute](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#the-git-hooks-by-reference)) | `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"` | host |
 | Dependency plan | `bash scripts/linux/renovate-local.sh --apply --dry-run` | host |
 | Windows build | `pwsh -NoProfile -File .\third_party\ANTfrastructure\windows\scripts\python\Invoke-PythonCiBuild.ps1` | `:winamd64` image |
 
