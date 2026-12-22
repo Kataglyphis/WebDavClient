@@ -12,7 +12,7 @@ module are both `kataglyphis_webdavclient`.
 | Path | What lives there |
 | --- | --- |
 | `kataglyphis_webdavclient/` | The package; `webdavclient.py` is the substance |
-| `build_support/kataglyphis_wheel.py` | The hub's wheel rewriter, a checked copy |
+| `build_support/kataglyphis_wheel.py` | The hub's Cython wheel build, a checked copy |
 | `tests/` | `test_webdav_client.py` and its `mock_webdav_server.py`; `unit/`, `integration/`, `fuzzy/`; `remote/`, the mock server's document root |
 | `bench/`, `demo/` | Benchmarks and a runnable example |
 | `scripts/linux/` | Thin wrappers over hub drivers ([`ci.md` § The wrappers](docs/source/ci.md#the-wrappers)) |

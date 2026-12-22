@@ -2,7 +2,6 @@
 
 """Run the actual wheel rewriter without invoking setup or compiling extensions."""
 
-import ast
 import base64
 import csv
 import hashlib
@@ -16,26 +15,8 @@ def test_stripped_binary_wheel_compresses_modules_and_keeps_a_valid_record(
     tmp_path: Path,
 ) -> None:
     """The shipped extension stays compressed, signed files go, and every retained byte is hashed."""
-    setup_path = Path(__file__).resolve().parents[2] / "setup.py"
-    tree = ast.parse(setup_path.read_text(encoding="utf-8"))
-    node = next(
-        item
-        for item in tree.body
-        if isinstance(item, ast.ClassDef) and item.name == "StripWheel"
-    )
-    namespace = {
-        "_bdist_wheel": None,
-        "rewrite_wheel": runpy.run_path(
-            str(setup_path.parent / "build_support/kataglyphis_wheel.py")
-        )["rewrite_wheel"],
-        "Path": Path,
-        "zipfile": zipfile,
-        "hashlib": hashlib,
-        "base64": base64,
-    }
-    exec(  # noqa: S102 -- Exercise the shipping class without setup() side effects.
-        compile(ast.Module(body=[node], type_ignores=[]), str(setup_path), "exec"),
-        namespace,
+    helper = runpy.run_path(
+        str(Path(__file__).resolve().parents[2] / "build_support/kataglyphis_wheel.py")
     )
     wheel = tmp_path / "client.whl"
     module_bytes = b"extension-code" * 8000
@@ -45,8 +26,7 @@ def test_stripped_binary_wheel_compresses_modules_and_keeps_a_valid_record(
         archive.writestr("client-1.dist-info/METADATA", "Name: client\n")
         archive.writestr("client-1.dist-info/RECORD", "stale")
         archive.writestr("client-1.dist-info/RECORD.jws", "stale signature")
-    stripper = namespace["StripWheel"]()
-    stripper._strip_wheel(wheel)  # noqa: SLF001 -- This is the rewriting entry point the build command calls.
+    helper["rewrite_wheel"](wheel, helper["SOURCE_SUFFIXES"])
     with zipfile.ZipFile(wheel) as archive:
         info = archive.getinfo("client/module.pyd")
         assert info.compress_type == zipfile.ZIP_DEFLATED
