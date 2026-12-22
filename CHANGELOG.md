@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The CI-image guard `require_container_run` is ANTfrastructure's `linux/scripts/lib/container-guard.sh`;
+  this repository's copy is gone. The hub pin moves to `8077d38`, the first commit that has it.
+
 ### Added
 
 - `AGENTS.md` documents the hook installation: `core.hooksPath` set by absolute path to the hub's consumer hooks, so a commit runs the staged gates and a push the full lint gates.
