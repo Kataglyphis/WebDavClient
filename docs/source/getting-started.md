@@ -77,17 +77,18 @@ host is needed. Every CI lane runs the whole suite on the pinned CPython (ANTfra
 
 ## Building wheels
 
-`CYTHONIZE=1` enables the compiled wheel. `setup.py` delegates its archive rewrite to
-`build_support/kataglyphis_wheel.py`, copied from ANTfrastructure's shared Python helper and
-checked by `.antfrastructure-shared.manifest`. Update the upstream helper and copy it back;
-project metadata and compiler options remain in `setup.py`.
+`CYTHONIZE=1` enables the compiled wheel. Its build logic is in
+`build_support/kataglyphis_wheel.py`: compiler setup, Cython directives, build commands and the
+archive rewrite. The file is a copy of ANTfrastructure's shared Python helper.
+`.antfrastructure-shared.manifest` checks it. Update the upstream helper and copy it back.
+Project metadata and the module list remain in `setup.py`.
 
 `MANIFEST.in` includes the helper in the source distribution, so rebuilding an sdist needs no
 submodule or hub import. The rewrite removes sources and invalidated signatures, compresses
 retained entries and rebuilds their `RECORD` hashes before replacing the wheel atomically.
 
-The installed-wheel suite copies `setup.py` and the rewriter alongside its tests so the
-archive regression exercises the build class there too. It copies no package sources;
+The installed-wheel suite copies `setup.py` and the helper alongside its tests so the
+archive regression exercises the shipped rewrite there too. It copies no package sources;
 the compiled-module assertions still check imports from the installed wheel.
 
 ## Static analysis
