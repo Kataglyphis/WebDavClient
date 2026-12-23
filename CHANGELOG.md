@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `setup.py` takes the clang setup, the compiler arguments and directives and the `build_ext` and `bdist_wheel`
   commands from `build_support/kataglyphis_wheel.py`, the hub's checked copy, which OrchestrANT builds with too.
   The wheel has the same name and entries as before. An arm64 cross environment now names its target to clang-cl.
+- The compiled Linux modules get a stack protector, `-z now` and `_FORTIFY_SOURCE`, as the C++ programs have. The
+  flags come with the hub's new `kataglyphis_wheel.py`.
 - The CI-image guard `require_container_run` is ANTfrastructure's `linux/scripts/lib/container-guard.sh`;
   this repository's copy is gone. The hub pin moves to `8077d38`, the first commit that has it.
 
