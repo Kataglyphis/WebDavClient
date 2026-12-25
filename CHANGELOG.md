@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The template's `dummy` module, its tests and the `bench/` folder, which measured only that module. An installation
   no longer pulls in NumPy and Cython; building a wheel still needs Cython.
+- line_profiler, memory-profiler, py-spy and pytest-benchmark from the `tests` extra. Only the scripts in `bench/` used
+  them.
 - `.github/actionlint.yaml` and `.github/FUNDING.yml`. The hub's lint gate brings the runner labels, and the account's
   `.github` repository the sponsor link.
 

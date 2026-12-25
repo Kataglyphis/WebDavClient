@@ -23,7 +23,7 @@ jobs:
       arm64-tests: true
       # Cross-built with :winarm64's VS and clang-cl, proved on the device, then uploaded.
       arm64-wheels: true
-      # The pinned X.Y and X.Yt, as on Linux: X.Yt syncs only the tests extra; py-spy and line_profiler stay off ARM64 (pyproject.toml).
+      # The pinned X.Y and X.Yt, as on Linux; X.Yt syncs only the tests extra.
       arm64-python-versions: 'pinned pinnedt'
       free-threaded-extras: tests
       # The legs test the installed cp315/cp315t wheels, so every module must be the compiled one.
