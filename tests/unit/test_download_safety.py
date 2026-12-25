@@ -12,6 +12,16 @@ import pytest
 from kataglyphis_webdavclient import WebDavClient, webdavclient as module
 
 
+# Spelled out instead of built the client's way, so a name that its list loses fails here.
+DEVICES = [
+    *("con", "prn", "aux", "nul", "conin$", "conout$"),
+    *("com0", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9"),
+    *("com¹", "com²", "com³"),
+    *("lpt0", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9"),
+    *("lpt¹", "lpt²", "lpt³"),
+]
+
+
 class DownloadResponse:
     """A streaming response whose chunks can fail after an initial write."""
 
@@ -64,10 +74,9 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> WebDavClient:
         "/data/COM1",
         "/data/conin$",
         "/data/CONOUT%24.txt",
-        "/data/com0",
         "/data/LPT0.log",
-        "/data/com%C2%B9",
         "/data/lpt%C2%B3.txt",
+        *(f"/data/{quote(name)}" for name in DEVICES),
         "/data/a%00.txt",
         "/data/a%1f.txt",
         "/data/NUL%20.txt",
