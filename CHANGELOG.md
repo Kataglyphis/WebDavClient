@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `AGENTS.md` documents the hook installation: `core.hooksPath` set by absolute path to the hub's consumer hooks, so a commit runs the staged gates and a push the full lint gates.
 
+### Removed
+
+- The template's `dummy` module, its tests and the `bench/` folder, which measured only that module. An installation
+  no longer pulls in NumPy and Cython; building a wheel still needs Cython.
+
 ## [0.11.0] - 2026-12-16
 
 ### Fixed

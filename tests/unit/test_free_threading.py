@@ -14,7 +14,6 @@ import pytest
 MODULES = (
     "kataglyphis_webdavclient",
     "kataglyphis_webdavclient.webdavclient",
-    "kataglyphis_webdavclient.dummy",
 )
 
 

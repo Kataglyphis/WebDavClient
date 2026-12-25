@@ -46,9 +46,8 @@ the files under `tests/remote/data`, so editing those changes the tests. The pat
 from the repo root.
 
 Every CI lane runs the whole configured suite, `testpaths = tests`. Never narrow it to `tests/unit`, which
-would leave `test_webdav_client.py` and `tests/integration/` on no lane. On Linux the hub's `ci_tests.sh`
-passes pytest no path of its own. On Windows the hub's driver runs a bare `pytest`, since `python-ci.psd1`
-sets no `TestPaths`.
+would leave `test_webdav_client.py` on no lane. On Linux the hub's `ci_tests.sh` passes pytest no path of its
+own. On Windows the hub's driver runs a bare `pytest`, since `python-ci.psd1` sets no `TestPaths`.
 
 ## The bootstrap copies
 

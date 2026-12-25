@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 where = ["."]
 # Namespace discovery otherwise ships third_party/, scripts/ and images/ as top-level packages in every wheel.
 include = ["kataglyphis_webdavclient*"]
-exclude = ["test*", "data*", "docs*", "demo*", "bench*"]
+exclude = ["test*", "data*", "docs*", "demo*"]
 
 [tool.setuptools.dynamic]
 version = { file = "VERSION.txt" }
@@ -39,8 +39,6 @@ classifiers = [
 dependencies = [
     "requests",
     "loguru",
-    "cython",
-    "numpy",
     "defusedxml",
 ]
 
