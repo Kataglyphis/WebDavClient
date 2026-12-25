@@ -66,12 +66,9 @@ behaviour in the hub: a fix in a wrapper is one the other Python consumers never
 | `ci_tests.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_tests.sh` | none |
 | `ci_static_analysis.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
 | `ci_build_docs.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_build_docs.sh` | none |
-| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | installs `patchelf` and exports `WORKSPACE_ROOT`, then runs the hub's `test-free-threaded-wheel.sh` |
+| `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | exports `WORKSPACE_ROOT` and the compilers for sccache, then runs the hub's `test-free-threaded-wheel.sh` |
 | `run-lint-gates.sh` | `third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh` with `--ratchets` | none |
 | `renovate-local.sh` | The hub's local Renovate driver, with this repo's root | none |
-
-`ci_packaging.sh` installs `patchelf`, which `auditwheel repair` needs to rewrite the wheel's RPATHs. The
-hub's driver installs it too, so the local step is a duplicate that can go.
 
 `ci_packaging.sh` runs the hub driver with `bash`, not through `antfrastructure_exec`, so that the
 free-threaded wheel suite can follow it. It therefore exports `WORKSPACE_ROOT` itself; without it every tool
