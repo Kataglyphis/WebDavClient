@@ -1,6 +1,6 @@
 name: Lint gates
 
-# The same aggregator as `bash scripts/linux/run-lint-gates.sh`; `ratchets: true` is its --ratchets.
+# The same aggregator as `bash scripts/linux/run-lint-gates.sh`; both read quality-report.toml's [lint-gates] table.
 
 on:
   push:
@@ -19,7 +19,3 @@ concurrency:
 jobs:
   lint-gates:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
-    with:
-      ratchets: true
-      # AGENTS.md keeps the family template's six sections and names every workflow.
-      agents-drift: true

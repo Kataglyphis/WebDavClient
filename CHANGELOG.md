@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   flags come with the hub's new `kataglyphis_wheel.py`.
 - The CI-image guard `require_container_run` is ANTfrastructure's `linux/scripts/lib/container-guard.sh`;
   this repository's copy is gone. The hub pin moves to `8077d38`, the first commit that has it.
+- Ruff's settings come from the hub's `ruff-base.toml`; `pyproject.toml` keeps the target version and the two rules
+  for tests. The lint gates' flags stand once, in `quality-report.toml`.
 
 ### Added
 
@@ -27,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tests/fuzzy/`. An installation no longer pulls in NumPy and Cython; building a wheel still needs Cython.
 - line_profiler, memory-profiler, py-spy and pytest-benchmark from the `tests` extra. Only the scripts in `bench/` used
   them.
+- The settings of Black, mypy and Flake8, which nothing runs, and the editor's mypy task.
 - `.github/actionlint.yaml` and `.github/FUNDING.yml`. The hub's lint gate brings the runner labels, and the account's
   `.github` repository the sponsor link.
 

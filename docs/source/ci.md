@@ -67,7 +67,7 @@ behaviour in the hub: a fix in a wrapper is one the other Python consumers never
 | `ci_static_analysis.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_static_analysis.sh` | points `UV_PROJECT_ENVIRONMENT` at the venv the driver creates but never activates |
 | `ci_build_docs.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_build_docs.sh` | none |
 | `ci_packaging.sh` | `third_party/ANTfrastructure/linux/scripts/02-toolchain/python/ci_packaging.sh` | exports `WORKSPACE_ROOT` and the compilers for sccache, then runs the hub's `test-free-threaded-wheel.sh` |
-| `run-lint-gates.sh` | `third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh` with `--ratchets` | none |
+| `run-lint-gates.sh` | `third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh` | none |
 | `renovate-local.sh` | The hub's local Renovate driver, with this repo's root | none |
 
 `ci_packaging.sh` runs the hub driver with `bash`, not through `antfrastructure_exec`, so that the
@@ -75,7 +75,8 @@ free-threaded wheel suite can follow it. It therefore exports `WORKSPACE_ROOT` i
 runs against the submodule tree
 ([the hub's templates README](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/shared/linux/templates/README.md#the-three-entry-points)).
 
-The lint gates and their freeze files:
+CI, the git hooks and a run by hand read the gates' flags from `[lint-gates]` in `quality-report.toml`. The gates and
+their freeze files:
 [`code-quality-tooling.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md#the-scan-root-contract).
 This repo freezes rows in `comment-size.allow`, `function-size.allow` and `code-complexity.allow`. It budgets
 the passages it shares with a hub page in `doc-dupes-hub.allow`. A gate with no file here has nothing frozen.
