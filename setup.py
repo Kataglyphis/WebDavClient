@@ -54,7 +54,7 @@ if CYTHONIZE:
         {
             "ext_modules": cythonize(
                 extensions,
-                # A stale in-tree .c from an earlier build hid a changed directive; three modules regenerate in seconds.
+                # A stale in-tree .c from an earlier build hid a changed directive; regenerating takes seconds.
                 force=True,
                 compiler_directives=wheel_build["COMPILER_DIRECTIVES"],
             ),

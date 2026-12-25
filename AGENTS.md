@@ -13,8 +13,8 @@ module are both `kataglyphis_webdavclient`.
 | --- | --- |
 | `kataglyphis_webdavclient/` | The package; `webdavclient.py` is the substance |
 | `build_support/kataglyphis_wheel.py` | The hub's Cython wheel build, a checked copy |
-| `tests/` | `test_webdav_client.py` and its `mock_webdav_server.py`; `unit/`, `integration/`, `fuzzy/`; `remote/`, the mock server's document root |
-| `bench/`, `demo/` | Benchmarks and a runnable example |
+| `tests/` | `test_webdav_client.py` and its `mock_webdav_server.py`; `unit/`; `remote/`, the mock server's document root |
+| `demo/` | A runnable example |
 | `scripts/linux/` | Thin wrappers over hub drivers ([`ci.md` § The wrappers](docs/source/ci.md#the-wrappers)) |
 | `scripts/windows/` | `python-ci.psd1` for the hub's Windows driver, the `Resolve-BuildModule.ps1` bootstrap, `setup-dependencies.ps1` (host tools; no lane calls it) |
 | `third_party/ANTfrastructure/` | The hub submodule: every reusable script, module and doc |

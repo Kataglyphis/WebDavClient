@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 where = ["."]
 # Namespace discovery otherwise ships third_party/, scripts/ and images/ as top-level packages in every wheel.
 include = ["kataglyphis_webdavclient*"]
-exclude = ["test*", "data*", "docs*", "demo*", "bench*"]
+exclude = ["test*", "data*", "docs*", "demo*"]
 
 [tool.setuptools.dynamic]
 version = { file = "VERSION.txt" }
@@ -39,8 +39,6 @@ classifiers = [
 dependencies = [
     "requests",
     "loguru",
-    "cython",
-    "numpy",
     "defusedxml",
 ]
 
@@ -48,12 +46,6 @@ dependencies = [
 tests = [
     "pytest",
     "pre-commit",
-    # No win_arm64 free-threaded wheel, and that runner builds no sdist; no test imports it.
-    "line_profiler; platform_machine != 'ARM64'",  # line-by-line profiling
-    "pytest-benchmark", # benchmark tests
-    "memory-profiler",  # memory profiling
-    # No win_arm64 wheel at all; no test imports it.
-    "py-spy; platform_machine != 'ARM64'",  # profiling
     "pytest-cov",
     "pytest-md-report",
     "pytest-md",
@@ -94,90 +86,17 @@ copy = ["tests", "pytest.ini", "setup.py", "build_support/kataglyphis_wheel.py"]
 env = { KATAGLYPHIS_EXPECT_COMPILED = "1" }
 pytest-args = ["-v"]
 
-[tool.black]
-line-length = 88
-target-version = ['py311']
-
-[tool.mypy]
-python_version = "3.11"
-warn_return_any = true
-warn_unused_configs = true
-exclude = [
-    '^file1\.py$',  # TOML literal string (single-quotes, no escaping necessary)
-    "^file2\\.py$",  # TOML basic string (double-quotes, backslash and other characters need escaping)
-]
-
 [tool.vulture]
-exclude = [
-    '^file1\.py$',  # TOML literal string (single-quotes, no escaping necessary)
-    "^file2\\.py$",  # TOML basic string (double-quotes, backslash and other characters need escaping)
-]
 # Sphinx reads these from docs/source/conf.py; no code does.
 ignore_names = ["html_favicon"]
 
-# Ruff
+# Ruff: the family's settings, then this repository's own.
 [tool.ruff]
-line-length = 88  # Black-compatible (industry standard)
+extend = "third_party/ANTfrastructure/shared/config/ruff-base.toml"
 target-version = "py313"
 
-[tool.ruff.lint]
-# Enable all rules, then selectively ignore only what's absolutely necessary
-select = ["ALL"]
-
-ignore = [
-    # Formatter conflicts (REQUIRED - these conflict with ruff format)
-    "COM812",   # missing trailing comma
-    "ISC001",   # implicit string concat
-    
-    # Docstring style conflicts (REQUIRED - mutually exclusive rules)
-    "D203",     # one-blank-line-before-class (conflicts with D211)
-    "D213",     # multi-line-summary-second-line (conflicts with D212)
-    
-    # Line length in docstrings (hard to avoid, formatter handles code)
-    "E501",     # line too long (docstrings/comments; code handled by formatter)
-    
-    # Exception handling - intentional for graceful degradation with external libs
-    "BLE001",   # blind exception (needed for mlflow/optional dependencies)
-    
-    # Pylint - slightly relaxed for complex ML code
-    "PLR0913",  # too many arguments (ML functions often need many params)
-    "PLR2004",  # magic values (common in ML: batch sizes, dimensions)
-]
-
-# Stricter settings
-unfixable = []  # Allow all auto-fixes
-explicit-preview-rules = true  # Opt-in to preview rules explicitly
-
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401", "D104"]
+[tool.ruff.lint.extend-per-file-ignores]
 "tests/**/*.py" = ["S101", "PLR2004"]
-
-[tool.ruff.lint.isort]
-lines-after-imports = 2
-force-single-line = false
-combine-as-imports = true
-
-[tool.ruff.lint.pylint]
-max-args = 7        # ML functions often need more params
-max-branches = 15   # Complex logic in data loading
-max-statements = 60 # Training loops are verbose
-max-returns = 6
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"
-
-[tool.ruff.lint.flake8-annotations]
-allow-star-arg-any = false
-suppress-none-returning = false
-
-[tool.ruff.lint.flake8-type-checking]
-strict = true  # Stricter type checking imports
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-line-ending = "auto"
-docstring-code-format = true
 
 # ty
 [tool.ty.environment]
@@ -193,7 +112,3 @@ exclude = [
     ".venv/",
 ]
 respect-ignore-files = true
-
-[tool.ty.rules]
-# Everything else stays an error.
-possibly-missing-attribute = "ignore"  # mlflow uses lazy-loading API
