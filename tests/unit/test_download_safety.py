@@ -5,6 +5,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 from types import TracebackType
+from urllib.parse import quote
 
 import pytest
 
@@ -61,6 +62,12 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> WebDavClient:
         "/data/file.txt%3astream",
         "/data/NUL.txt",
         "/data/COM1",
+        "/data/conin$",
+        "/data/CONOUT%24.txt",
+        "/data/com0",
+        "/data/LPT0.log",
+        "/data/com%C2%B9",
+        "/data/lpt%C2%B3.txt",
         "/data/a%00.txt",
         "/data/a%1f.txt",
         "/data/NUL%20.txt",
@@ -88,6 +95,23 @@ def test_remote_href_cannot_escape_or_use_windows_path_syntax(
     with pytest.raises(ValueError, match="WebDAV"):
         client.download_files("data", "data", str(root))
     assert list(root.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["console.txt", "conin", "com", "com10", "comx", "lpt", " con", "nul_texture.png"],
+)
+def test_a_name_that_only_looks_like_a_device_is_downloaded(
+    client: WebDavClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    """Only the whole name up to its first dot is a device, so a longer or shorter one is a file."""
+    monkeypatch.setattr(client, "list_files", lambda _: [f"/data/{quote(name)}"])
+    response = DownloadResponse((b"body",))
+    monkeypatch.setattr(module.requests, "get", lambda *_args, **_kwargs: response)
+    root = tmp_path / "downloads"
+    assert client.download_files("data", "data", str(root)) == 1
+    assert [path.name for path in root.iterdir()] == [name]
+    assert (root / name).read_bytes() == b"body"
 
 
 def test_filtered_tree_keeps_encoded_names_and_nested_relative_paths(

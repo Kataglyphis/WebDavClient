@@ -70,8 +70,9 @@ def _remote_relative_path(href: str, base_url: str) -> tuple[str, ...]:
             "PRN",
             "AUX",
             "NUL",
-            *(f"COM{i}" for i in "123456789¹²³"),
-            *(f"LPT{i}" for i in "123456789¹²³"),
+            "CONIN$",
+            "CONOUT$",
+            *(f"{port}{digit}" for port in ("COM", "LPT") for digit in "0123456789¹²³"),
         }
         for part in parts
     ):

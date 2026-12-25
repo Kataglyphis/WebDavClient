@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The template's `dummy` module, its tests and the `bench/` folder, which measured only that module. An installation
   no longer pulls in NumPy and Cython; building a wheel still needs Cython.
 
+### Fixed
+
+- A file or folder that the server names `conin$`, `conout$`, `com0` or `lpt0` is refused, like the other names that
+  Windows reserves for devices.
+
 ## [0.11.0] - 2026-12-16
 
 ### Fixed
