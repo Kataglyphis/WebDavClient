@@ -66,7 +66,6 @@ docs = [
   "sphinx-design",
   "myst-parser",
   "pyyaml",
-  "cmake-format",
 ]
 
 # The hub's Linux packaging repairs the Cython wheels to manylinux with this; PATH carries no auditwheel.
