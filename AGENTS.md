@@ -77,6 +77,7 @@ runs the pinned X.Y and X.Yt, 3.15 and 3.15t.
 | Docs | `bash scripts/linux/ci_build_docs.sh` | CI image |
 | Wheels, sdist and the cpXYt wheel suite | `bash scripts/linux/ci_packaging.sh` | CI image |
 | Lint gates | `bash scripts/linux/run-lint-gates.sh` | CI image |
+| Support matrix | `python3 third_party/ANTfrastructure/linux/scripts/parity_manifest.py --root . --write` | host |
 | Install the git hooks, once per clone ([why absolute](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#the-git-hooks-by-reference)) | `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"` | host |
 | Dependency plan | `bash scripts/linux/renovate-local.sh --apply --dry-run` | host |
 | Windows build | `pwsh -NoProfile -File .\third_party\ANTfrastructure\windows\scripts\python\Invoke-PythonCiBuild.ps1` | `:winamd64` image |
@@ -102,3 +103,4 @@ the README's table. The site's sidebar follows it.
 | [`webdavclient.rst`](docs/source/webdavclient.rst) | The API |
 | [`ci.md`](docs/source/ci.md) | Workflows, wrappers, the release |
 | [`development.md`](docs/source/development.md) | The why behind § 4 |
+| [`support-matrix.md`](docs/source/support-matrix.md) | The release-lane download support matrix, rendered from `docs/parity.toml` |

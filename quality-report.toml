@@ -9,3 +9,8 @@ agents-drift = true
 [docs]
 build_list = "README.md"
 source = "docs/source"
+
+# Keep the release-lane support claims tied to their tests and generated page.
+[parity]
+manifest = "docs/parity.toml"
+matrix = "docs/source/support-matrix.md"
