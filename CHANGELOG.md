@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-27 — cmake-format is gone
+
+- The `docs` extra no longer installs cmake-format: this project has no CMake file.
+
 ### 2026-12-27 — A release page says which file you need
 
 - The page of a release opens with a table of the downloads, as OmniAccelerANT's does.
