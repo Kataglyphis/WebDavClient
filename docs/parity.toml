@@ -1,0 +1,69 @@
+schema_version = 1
+
+[[target]]
+id = "linux-x64"
+name = "Linux x64"
+accelerator = "CPU"
+
+[[target]]
+id = "linux-arm64"
+name = "Linux arm64"
+accelerator = "CPU"
+
+[[target]]
+id = "windows-x64"
+name = "Windows x64"
+accelerator = "CPU"
+
+[[target]]
+id = "windows-arm64"
+name = "Windows arm64"
+accelerator = "CPU"
+
+[[feature]]
+id = "D1"
+title = "File and folder downloads"
+
+[[feature]]
+id = "D2"
+title = "Case-insensitive suffix filters"
+
+[[feature]]
+id = "D3"
+title = "Atomic failure handling"
+
+[[feature]]
+id = "D4"
+title = "Remote path and origin validation"
+
+[[feature]]
+id = "D5"
+title = "Concurrent downloads into one tree"
+
+[cells.linux-x64]
+D1 = { test = ["tests/test_webdav_client.py::test_download_files", "tests/test_webdav_client.py::test_download_all_files_iterative"] }
+D2 = { test = "tests/unit/test_download_safety.py::test_filtered_tree_keeps_encoded_names_and_nested_relative_paths" }
+D3 = { test = ["tests/unit/test_download_safety.py::test_failed_get_raises_and_preserves_an_existing_target", "tests/unit/test_download_safety.py::test_interrupted_filtered_download_preserves_old_file_and_removes_part"] }
+D4 = { test = "tests/unit/test_download_safety.py::test_remote_href_cannot_escape_or_use_windows_path_syntax" }
+D5 = { test = "tests/test_webdav_client.py::test_concurrent_downloads_into_one_tree" }
+
+[cells.linux-arm64]
+D1 = { test = ["tests/test_webdav_client.py::test_download_files", "tests/test_webdav_client.py::test_download_all_files_iterative"] }
+D2 = { test = "tests/unit/test_download_safety.py::test_filtered_tree_keeps_encoded_names_and_nested_relative_paths" }
+D3 = { test = ["tests/unit/test_download_safety.py::test_failed_get_raises_and_preserves_an_existing_target", "tests/unit/test_download_safety.py::test_interrupted_filtered_download_preserves_old_file_and_removes_part"] }
+D4 = { test = "tests/unit/test_download_safety.py::test_remote_href_cannot_escape_or_use_windows_path_syntax" }
+D5 = { test = "tests/test_webdav_client.py::test_concurrent_downloads_into_one_tree" }
+
+[cells.windows-x64]
+D1 = { test = ["tests/test_webdav_client.py::test_download_files", "tests/test_webdav_client.py::test_download_all_files_iterative"] }
+D2 = { test = "tests/unit/test_download_safety.py::test_filtered_tree_keeps_encoded_names_and_nested_relative_paths" }
+D3 = { test = ["tests/unit/test_download_safety.py::test_failed_get_raises_and_preserves_an_existing_target", "tests/unit/test_download_safety.py::test_interrupted_filtered_download_preserves_old_file_and_removes_part"] }
+D4 = { test = "tests/unit/test_download_safety.py::test_remote_href_cannot_escape_or_use_windows_path_syntax" }
+D5 = { test = "tests/test_webdav_client.py::test_concurrent_downloads_into_one_tree" }
+
+[cells.windows-arm64]
+D1 = { test = ["tests/test_webdav_client.py::test_download_files", "tests/test_webdav_client.py::test_download_all_files_iterative"] }
+D2 = { test = "tests/unit/test_download_safety.py::test_filtered_tree_keeps_encoded_names_and_nested_relative_paths" }
+D3 = { test = ["tests/unit/test_download_safety.py::test_failed_get_raises_and_preserves_an_existing_target", "tests/unit/test_download_safety.py::test_interrupted_filtered_download_preserves_old_file_and_removes_part"] }
+D4 = { test = "tests/unit/test_download_safety.py::test_remote_href_cannot_escape_or_use_windows_path_syntax" }
+D5 = { test = "tests/test_webdav_client.py::test_concurrent_downloads_into_one_tree" }

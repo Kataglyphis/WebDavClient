@@ -69,6 +69,7 @@ Release wheels, logging, the demo script and the tests:
 | Every class and function | [webdavclient.rst](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/webdavclient.rst) |
 | What each workflow runs, how a release is made | [ci.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/ci.md) |
 | What is true only here, and why; the docs build | [development.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/development.md) |
+| What runs where, and its test | [support-matrix.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/docs/source/support-matrix.md) |
 | The docs site, with the API rendered | [webdavclient.jonasheinle.de](https://webdavclient.jonasheinle.de/) |
 | Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/WebDavClient/blob/develop/BACKLOG.md) |
