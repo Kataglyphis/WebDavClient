@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-31 — The lock holds no package with a known security problem
+
+- The `docs` extra installs only from Python 3.13 on, and pre-commit in `tests` from 3.11 on. Older Pythons brought docutils,
+  filelock and soupsieve versions that have no fix. The package itself still runs on Python 3.10.
+
 ### 2026-12-27 — cmake-format is gone
 
 - The `docs` extra no longer installs cmake-format: this project has no CMake file.

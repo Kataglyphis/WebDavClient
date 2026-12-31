@@ -45,7 +45,8 @@ dependencies = [
 [project.optional-dependencies]
 tests = [
     "pytest",
-    "pre-commit",
+    # Python 3.10 has no fixed filelock, which pre-commit brings.
+    "pre-commit; python_version >= '3.11'",
     "pytest-cov",
     "pytest-md-report",
     "pytest-md",
@@ -60,12 +61,13 @@ tests = [
     "cheroot",
 ]
 
+# Older Pythons resolve to a Sphinx whose docutils and soupsieve have no fix.
 docs = [
-  "sphinx",
-  "sphinx-book-theme",
-  "sphinx-design",
-  "myst-parser",
-  "pyyaml",
+  "sphinx; python_version >= '3.13'",
+  "sphinx-book-theme; python_version >= '3.13'",
+  "sphinx-design; python_version >= '3.13'",
+  "myst-parser; python_version >= '3.13'",
+  "pyyaml; python_version >= '3.13'",
 ]
 
 # The hub's Linux packaging repairs the Cython wheels to manylinux with this; PATH carries no auditwheel.
