@@ -114,7 +114,7 @@ CRLF-sensitive checks. Authenticate with
 `gh auth login` or set `GITHUB_COM_TOKEN` so GitHub-hosted dependency lookups are complete.
 The shared [dependency update guide](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md)
 explains refusals and exit codes; the driver stages and commits nothing.
-The read-only `renovate-entrypoint.yml` workflow checks this entrypoint on pushes and pull requests.
+The lint job checks this entrypoint on pushes and pull requests.
 
 ## Literature
 

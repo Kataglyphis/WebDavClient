@@ -19,3 +19,12 @@ concurrency:
 jobs:
   lint-gates:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
+    with:
+      # Each took a runner of its own for a check of seconds (hub one-lint-job.md).
+      python-static: report-only
+      security-audit: true
+      renovate-entrypoint: true
+      powershell-path: scripts/windows
+      powershell-strict: false
+      powershell-analyzer-strict: false
+      submodule-pins: true
