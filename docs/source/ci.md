@@ -33,11 +33,10 @@ X.Y, so a dependency without a cp315t wheel breaks it.
 | `codeql.yml` | CodeQL (`actions`, `python`) weekly and on a push to `main`, through the hub's reusable workflow |
 | `windows-x64.yml` | The hub's Windows build driver: build and test |
 | `windows-arm64.yml` | The hub's staged arm64 job, below |
-| `lint-gates.yml` | The lint gates; `scripts/linux/run-lint-gates.sh` is the same lane for a local run |
+| `lint-gates.yml` | The lint gates; `scripts/linux/run-lint-gates.sh` runs them locally. [The same job](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/one-lint-job.md) checks Python, PowerShell, the lockfile, the submodule pin and the Renovate wrapper |
 | `on-request.yml` | Starts the lanes a commit message's `[ci <lane>]` names |
 | `retry-disk-refusal.yml` | Re-runs one job refused for runner disk |
-| `powershell-quality.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml` | The quality lanes |
-| `security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml` | The lockfile audit, the pin suite, the Renovate check |
+| `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml` | The refactor preview, the quality report and the weekly lockfile audit |
 | `release.yml` | A push to `main`: the release above |
 
 Every workflow is configuration for an ANTfrastructure reusable workflow; do not inline the steps again.

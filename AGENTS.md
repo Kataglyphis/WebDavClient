@@ -44,7 +44,7 @@ reuse the hub first, one-line why-comments, `rg`, PRs against `develop`, Renovat
 
 Builds are supported only at the recorded `third_party/ANTfrastructure` gitlink;
 `git submodule update --init --recursive` restores it. A pin move fixes its fallout in the same commit. No
-version couples this repo to the hub. `submodule-pins.yml` checks the pin.
+version couples this repo to the hub. `lint-gates.yml` checks the pin.
 
 ## 4. Pitfalls specific to this project
 
@@ -82,14 +82,14 @@ runs the pinned X.Y and X.Yt, 3.15 and 3.15t.
 | Dependency plan | `bash scripts/linux/renovate-local.sh --apply --dry-run` | host |
 | Windows build | `pwsh -NoProfile -File .\third_party\ANTfrastructure\windows\scripts\python\Invoke-PythonCiBuild.ps1` | `:winamd64` image |
 
-- Bump the version in `VERSION.txt`. Before a merge into `main`, turn `## [Unreleased]` into its `## [<version>]` section: the release refuses a version without one.
+- Bump the version in `VERSION.txt`. Before a merge into `main`, join `changelog.d/` into its `## [<version>]` section: the release refuses a version without one.
+- A change adds a file to `changelog.d/` and leaves `CHANGELOG.md` alone ([how](third_party/ANTfrastructure/docs/changelog-entries.md)).
 - A PR or a develop push runs the gates and Linux x64's X.Y job. `nightly.yml` runs the full lanes when develop
   moved. `[ci arm64]`, `[ci windows]` or `[ci all]` add lanes. `main` releases.
 
 Workflows, each described in [`ci.md`](docs/source/ci.md): `linux-x64.yml`, `linux-arm64.yml`,
 `windows-x64.yml`, `windows-arm64.yml`, `lint-gates.yml`, `on-request.yml`, `retry-disk-refusal.yml`,
-`powershell-quality.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`,
-`security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml`, `release.yml`, `nightly.yml`, `codeql.yml`.
+`python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`, `release.yml`, `nightly.yml`, `codeql.yml`.
 
 ## 6. Docs owned by this repo
 
