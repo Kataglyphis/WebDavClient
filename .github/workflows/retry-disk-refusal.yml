@@ -3,10 +3,13 @@ name: CI · retry a runner disk refusal
 
 on:
   workflow_run:
+    # Every workflow that reaches prepare-linux-ci-host, itself or through one it calls; as GitHub patterns, + [ ] are escaped.
     workflows:
       - 'Linux x64 · build \+ test'
       - 'Linux arm64 · build \+ test'
+      - 'On request · \[ci <lane>\] in a commit message'
       - 'Nightly · develop when it moved'
+      - 'Release · every lane, then v<version>'
     types: [completed]
 
 permissions:
