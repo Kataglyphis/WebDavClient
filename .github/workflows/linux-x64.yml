@@ -26,7 +26,7 @@ jobs:
   # The pinned GIL leg only: it catches nearly every break, and the X.Yt twin doubles the test time.
   linux:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
-    uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@develop
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@perf/gate-only-for-proven-commits
     with:
       arches: x64
       package-name: kataglyphis_webdavclient
@@ -40,7 +40,7 @@ jobs:
   # A called run carries its caller's event, so release.yml's push to main must reach this job too.
   linux-full:
     if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
-    uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@develop
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/python-ci-linux.yml@perf/gate-only-for-proven-commits
     with:
       arches: x64
       package-name: kataglyphis_webdavclient
