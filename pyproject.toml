@@ -76,7 +76,7 @@ packaging = [
 ]
 
 [project.urls]
-Homepage = "https://webdavclient.jonas.heinle.de"
+Homepage = "https://webdavclient.jonasheinle.de"
 Source = "https://github.com/Kataglyphis/WebDavClient"
 
 # The whole suite on the installed cp3XYt wheel, read by every lane: third_party/ANTfrastructure/docs/python-ci.md#the-suite-on-the-installed-wheel

@@ -1,0 +1,32 @@
+# The facts behind PRIVACY.md and PRIVACY.de.md: https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/privacy-facts.md
+name = "WebDavClient"
+url = "https://github.com/Kataglyphis/WebDavClient"
+changed = 2027-01-02
+scope = { en = "For the Python package.", de = "Für das Python-Paket." }
+
+[summary]
+en = "WebDavClient connects only to the server you name. It sends nothing to me and has no usage report."
+de = "WebDavClient verbindet sich nur mit dem Server, den du angibst. Mir wird nichts gesendet, und es gibt keinen Nutzungsbericht."
+
+[[section]]
+title = { en = "What it works with", de = "Womit es arbeitet" }
+
+[[section.row]]
+data = { en = "Your user name and password", de = "Dein Benutzername und dein Passwort" }
+what = { en = "Sent to the server you name with every request, and not saved. Use an address with `https://`: with `http://` others on the way can read them.", de = "Gehen mit jeder Anfrage an den Server, den du angibst, und werden nicht gespeichert. Nutze eine Adresse mit `https://`: Bei `http://` können andere auf dem Weg sie mitlesen." }
+
+[[section.row]]
+data = { en = "Files you download", de = "Dateien, die du herunterlädst" }
+what = { en = "Saved in the folder you name.", de = "Liegen in dem Ordner, den du angibst." }
+
+[[section.row]]
+data = { en = "A log", de = "Ein Protokoll" }
+what = { en = "The addresses and file names it reads, in `logs/downloadMd_s.log` below the folder you start it in. Never the password, and never sent.", de = "Die Adressen und Dateinamen, die es liest, in `logs/downloadMd_s.log` unter dem Ordner, in dem du es startest. Nie das Passwort, und es wird nie gesendet." }
+
+[deleting]
+en = "Delete the folder you downloaded to, and the log."
+de = "Lösche den Ordner, in den du heruntergeladen hast, und das Protokoll."
+
+[[quiet]]
+hosts = ["github.com", "webdavclient.jonasheinle.de"]
+why = "links on the package's page"
