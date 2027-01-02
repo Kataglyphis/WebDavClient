@@ -35,7 +35,7 @@ X.Y, so a dependency without a cp315t wheel breaks it.
 | `windows-arm64.yml` | The hub's staged arm64 job, below |
 | `lint-gates.yml` | The lint gates; `scripts/linux/run-lint-gates.sh` runs them locally. [The same job](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/one-lint-job.md) checks Python, PowerShell, the lockfile, the submodule pin and the Renovate wrapper |
 | `on-request.yml` | Starts the lanes a commit message's `[ci <lane>]` names |
-| `retry-disk-refusal.yml` | Re-runs one job refused for runner disk |
+| `retry-disk-refusal.yml` | Re-runs one job refused for runner disk, in every workflow that reaches `prepare-linux-ci-host`; a new one gets a row in its list |
 | `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml` | The refactor preview, the quality report and the weekly lockfile audit |
 | `release.yml` | A push to `main`: the release above |
 
